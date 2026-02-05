@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ESCAPE.EXE 🔐</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="hud">
+  ⏱ <span id="timer">120</span>s  
+  ❤️ <span id="lives">3</span>  
+  🧩 Room <span id="roomNum">1</span>/4
+</div>
+
+<div class="game-container glitch">
+  <h1>ESCAPE.EXE</h1>
+
+  <div class="room active" id="room1">
+    <h2>🔐 Riddle Protocol</h2>
+    <p>What disappears when you say its name?</p>
+    <input id="ans1">
+    <button onclick="checkAnswer(1,'silence')">RUN</button>
+  </div>
+
+  <div class="room" id="room2">
+    <h2>💻 Logic Firewall</h2>
+    <p>JS Output: <b>true + false</b></p>
+    <input id="ans2">
+    <button onclick="checkAnswer(2,'1')">BYPASS</button>
+  </div>
+
+  <div class="room" id="room3">
+    <h2>🧠 Emoji Cipher</h2>
+    <p>🔥 + 🔥 = 20<br>🔥 + ⚡ = 30<br>⚡ = ?</p>
+    <input id="ans3">
+    <button onclick="checkAnswer(3,'20')">DECODE</button>
+  </div>
+
+  <div class="room" id="room4">
+    <h2>🗝 Master Key</h2>
+    <p>First letter of every room name?</p>
+    <input id="ans4">
+    <button onclick="checkAnswer(4,'rl em'.replace(/ /g,''))">ESCAPE</button>
+  </div>
+
+  <div class="room" id="success">
+    <h2>🏆 SYSTEM BREACHED</h2>
+    <p>You escaped the matrix 😎</p>
+    <button onclick="restart()">PLAY AGAIN</button>
+  </div>
+
+  <div class="room" id="fail">
+    <h2>☠ SYSTEM LOCKED</h2>
+    <p>You ran out of time or lives.</p>
+    <button onclick="restart()">RETRY</button>
+  </div>
+</div>
+
+<audio id="unlock" src="sounds/unlock.mp3"></audio>
+<audio id="error" src="sounds/error.mp3"></audio>
+<audio id="win" src="sounds/win.mp3"></audio>
+
+<script src="script.js"></script>
+</body>
+</html>
